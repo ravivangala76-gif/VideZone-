@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeZone</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10091b;
+ color:white;
+}
+header{
+ background:#211035;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+h1{color:#d78aff;margin:0}
+.hero{
+ text-align:center;
+ padding:55px 15px;
+ background:linear-gradient(135deg,#512080,#180d32);
+}
+.hero h2{font-size:32px}
+button{
+ background:#c56aff;
+ color:white;
+ border:0;
+ border-radius:25px;
+ padding:12px 22px;
+ cursor:pointer;
+ font-size:15px;
+}
+input{
+ padding:13px;
+ width:85%;
+ max-width:450px;
+ border-radius:25px;
+ border:1px solid #bd7aff;
+ background:#261638;
+ color:white;
+}
+section{padding:25px 15px}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:15px;
+}
+.card{
+ background:#29183b;
+ padding:22px 12px;
+ border-radius:17px;
+ text-align:center;
+ border:1px solid #56366b;
+}
+.emoji{font-size:35px}
+.card button{margin-top:10px}
+#result{
+ margin-top:20px;
+ background:#29183b;
+ padding:20px;
+ border-radius:15px;
+ text-align:center;
+}
+footer{text-align:center;padding:25px;color:#c9a8df}
+</style>
+</head>
+<body>
+
+<header>
+<h1>✨ VibeZone</h1>
+<span>Explore ☰</span>
+</header>
+
+<div class="hero">
+<h2>Welcome to VibeZone ❤️</h2>
+<p>Your Entertainment. Your Happiness.</p>
+<button onclick="document.getElementById('explore').scrollIntoView()">
+Explore Now ✨
+</button>
+</div>
+
+<section id="explore">
+<center>
+<input id="search" placeholder="🔍 Search categories..."
+oninput="searchCards()">
+</center>
+<h2>Explore Everything 💜</h2>
+<div class="cards" id="cards">
+
+<div class="card">
+<div class="emoji">🎮</div>
+<h3>Games</h3>
+<p>Play fun games</p>
+<button onclick="game()">Play</button>
+</div>
+
+<div class="card">
+<div class="emoji">💬</div>
+<h3>Quotes</h3>
+<p>Quotes for every mood</p>
+<button onclick="quote()">Explore</button>
+</div>
+
+<div class="card">
+<div class="emoji">😂</div>
+<h3>Jokes</h3>
+<p>Funny moments</p>
+<button onclick="joke()">Explore</button>
+</div>
+
+<div class="card">
+<div class="emoji">🎵</div>
+<h3>Music</h3>
+<p>Music collection</p>
+<button onclick="music()">Explore</button>
+</div>
+
+<div class="card">
+<div class="emoji">🌄</div>
+<h3>Wallpapers</h3>
+<p>Beautiful backgrounds</p>
+<button onclick="wallpaper()">Explore</button>
+</div>
+
+<div class="card">
+<div class="emoji">❤️</div>
+<h3>Love</h3>
+<p>Love quotes</p>
+<button onclick="love()">Explore</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>✨ Your Entertainment</h2>
+<div id="result">
+Welcome to VibeZone! Choose a category above 💜
+</div>
+</section>
+
+<footer>
+<p>Made with ❤️ by VibeZone</p>
+<p>© 2026 VibeZone</p>
+</footer>
+
+<script>
+const quotes=[
+"Believe in yourself and keep shining ❤️",
+"Every day is a new beginning ✨",
+"Your dreams are worth chasing 💜",
+"Stay positive and spread happiness 🌸"
+];
+
+function quote(){
+ document.getElementById("result").innerText=
+ quotes[Math.floor(Math.random()*quotes.length)];
+}
+
+function love(){
+ document.getElementById("result").innerText=
+ "Love is kindness, trust and respect ❤️";
+}
+
+function joke(){
+ document.getElementById("result").innerText=
+ "Why was the computer cold? It left its Windows open! 😂";
+}
+
+function music(){
+ document.getElementById("result").innerText=
+ "🎵 Your music corner is coming soon!";
+}
+
+function wallpaper(){
+ document.getElementById("result").innerText=
+ "🌄 Beautiful wallpaper collection coming soon!";
+}
+
+function game(){
+ let number=Math.floor(Math.random()*10)+1;
+ let guess=prompt("Guess a number between 1 and 10");
+ if(guess===null)return;
+ document.getElementById("result").innerText=
+ Number(guess)===number?
+ "Correct! You won! 🎉":
+ "The number was "+number+". Try again! 😊";
+}
+
+function searchCards(){
+ let value=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+ card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+ });
+}
+</script>
+
+</body>
+</html>
+
